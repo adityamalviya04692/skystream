@@ -12,7 +12,7 @@ x-producer: &producer
 services:
   kafka:
     image: apache/kafka:3.8.0
-    ports: ["29092:29092"]          # localhost:29092 for tools running on your machine
+    ports: ["127.0.0.1:29092:29092"]          # localhost:29092 for tools running on your machine
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -51,7 +51,7 @@ services:
 
   kafka-ui:
     image: provectuslabs/kafka-ui:v0.7.2
-    ports: ["8081:8080"]
+    ports: ["127.0.0.1:8081:8080"]
     depends_on:
       kafka: { condition: service_healthy }
     environment:
@@ -60,7 +60,7 @@ services:
 
   postgres:
     image: postgres:16.4-alpine
-    ports: ["5432:5432"]
+    ports: ["127.0.0.1:5432:5432"]
     environment:
       POSTGRES_DB: skystream
       POSTGRES_USER: skystream
@@ -104,7 +104,7 @@ services:
       PGHOST: postgres
       PGPASSWORD: ${POSTGRES_PASSWORD:-skystream}
       LAKE_PATH: /lake
-    ports: ["4040:4040"]             # Spark UI
+    ports: ["127.0.0.1:4040:4040"]             # Spark UI
     volumes:
       - lake:/lake
       - ivy-cache:/tmp/.ivy2
@@ -118,11 +118,11 @@ services:
     environment:
       PGHOST: postgres
       PGPASSWORD: ${POSTGRES_PASSWORD:-skystream}
-    ports: ["8000:8000"]             # also reachable at /api through the dashboard; docs at /docs
+    ports: ["127.0.0.1:8000:8000"]             # also reachable at /api through the dashboard; docs at /docs
 
   dashboard:
     image: nginx:1.27-alpine
-    ports: ["8080:80"]
+    ports: ["127.0.0.1:8080:80"]
     depends_on: [api]
     volumes:
       - ./mockup:/usr/share/nginx/html:ro
